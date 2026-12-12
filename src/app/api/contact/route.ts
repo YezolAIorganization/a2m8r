@@ -1,11 +1,8 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
-export const runtime = "nodejs";
-
 const TO_EMAIL = "teama2m8r.hello@gmail.com";
-const FALLBACK_MSG =
-  "We couldn't send your message right now. Please email teama2m8r.hello@gmail.com or message us on WhatsApp.";
+const FALLBACK_MSG = "We couldn't send your message right now. Please email teama2m8r.hello@gmail.com or message us on WhatsApp.";
 
 function clean(value: unknown, max: number) {
   return String(value ?? "").trim().slice(0, max);
@@ -83,7 +80,6 @@ export async function POST(req: Request) {
       message: e?.message ?? String(err),
     });
 
-    // Safe hint only: no emails, passwords, or SMTP details sent to the browser
     const error =
       e?.code === "EAUTH"
         ? "Email login failed on our server. Please email teama2m8r.hello@gmail.com directly."
