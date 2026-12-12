@@ -336,3 +336,14 @@ html.lenis body {
     transform: translateX(0);
   }
 }
+/* No backdrop blur on phones / touch screens: too costly to repaint */
+@media (max-width: 1023px), (hover: none) {
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  .backdrop-blur-lg,
+  .backdrop-blur-xl,
+  .backdrop-blur {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
