@@ -124,7 +124,11 @@ textarea:-webkit-autofill {
 }
 
 /* Film grain overlay (static high-contrast SVG noise, never blocks clicks) */
-.grain {
+.grain {@media (max-width: 1023px), (hover: none) {
+  .grain {
+    display: none;
+  }
+}
   position: fixed;
   inset: 0;
   z-index: 60;
