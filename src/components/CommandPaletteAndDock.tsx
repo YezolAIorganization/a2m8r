@@ -265,7 +265,7 @@ export default function CommandPaletteAndDock() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-4 bottom-4 z-40 flex items-center gap-2 sm:right-6 sm:bottom-6"
+   className="fixed left-4 bottom-4 z-40 flex items-center gap-2 sm:left-6 sm:bottom-6"
           >
             <button
               type="button"
