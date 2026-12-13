@@ -15,6 +15,8 @@ type BlueprintResponse = {
   source: "gemini-ai" | "architect-engine";
 };
 
+const GEMINI_MODEL = "gemini-2.5-flash";
+
 function buildFallbackBlueprint(prompt: string): BlueprintResponse {
   const q = prompt.toLowerCase();
 
@@ -116,9 +118,11 @@ function buildFallbackBlueprint(prompt: string): BlueprintResponse {
 }
 
 export async function POST(request: Request) {
+  let prompt = "custom automation workflow";
+
   try {
     const body = await request.json();
-    const prompt = String(body?.prompt ?? "").trim().slice(0, 500);
+    prompt = String(body?.prompt ?? "").trim().slice(0, 500);
 
     if (!prompt || prompt.length < 6) {
       return NextResponse.json(
@@ -127,8 +131,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = (process.env.GEMINI_API_KEY ?? "").trim();
     if (!apiKey) {
+      console.error("[a2m8r Blueprint] GEMINI_API_KEY is missing or empty");
       return NextResponse.json(buildFallbackBlueprint(prompt));
     }
 
@@ -149,10 +154,13 @@ Respond ONLY with valid JSON matching this exact schema:
 }`;
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         body: JSON.stringify({
           contents: [
             {
@@ -173,12 +181,22 @@ Respond ONLY with valid JSON matching this exact schema:
     );
 
     if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      console.error(
+        "[a2m8r Blueprint] Gemini HTTP error",
+        res.status,
+        errText.slice(0, 400)
+      );
       return NextResponse.json(buildFallbackBlueprint(prompt));
     }
 
     const data = await res.json();
     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!rawText) {
+      console.error(
+        "[a2m8r Blueprint] Gemini returned no text",
+        JSON.stringify(data).slice(0, 400)
+      );
       return NextResponse.json(buildFallbackBlueprint(prompt));
     }
 
@@ -205,9 +223,11 @@ Respond ONLY with valid JSON matching this exact schema:
         : buildFallbackBlueprint(prompt).steps,
       source: "gemini-ai",
     } satisfies BlueprintResponse);
-  } catch {
-    return NextResponse.json(
-      buildFallbackBlueprint("custom automation workflow")
+  } catch (err: unknown) {
+    console.error(
+      "[a2m8r Blueprint] Unexpected error",
+      err instanceof Error ? err.message : String(err)
     );
+    return NextResponse.json(buildFallbackBlueprint(prompt));
   }
 }
