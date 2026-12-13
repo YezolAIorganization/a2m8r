@@ -24,6 +24,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+    verification: {
+    google: "ISkGKfM0yQWwVAYmF8FKOXmIcgWkKRqcNAk3BooI158",
+  },
   metadataBase: new URL(SITE_URL),
   title: {
     default: "a2m8r | Automation & Custom Software Agency",
