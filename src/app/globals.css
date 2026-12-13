@@ -347,3 +347,10 @@ html.lenis body {
     backdrop-filter: none !important;
   }
 }
+/* Tighter section spacing on phones */
+@media (max-width: 767px) {
+  main > section[id] {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
