@@ -76,7 +76,7 @@ export default function Navbar() {
   const activeItem = NAV_ITEMS.find((item) => item.id === activeId);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-bg lg:bg-bg/80 lg:backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5">
         {/* Brand Logo Mark + Wordmark + Live Telemetry Pill */}
         <div className="flex items-center gap-3">
@@ -164,7 +164,7 @@ export default function Navbar() {
         <nav
           id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-line/80 bg-bg/95 px-5 py-4 backdrop-blur-xl md:hidden"
+          className="border-t border-line/80 bg-bg px-5 py-4 md:hidden"
         >
           <ul className="space-y-1.5">
             {NAV_ITEMS.map((item) => {
