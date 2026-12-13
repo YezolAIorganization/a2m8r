@@ -231,9 +231,11 @@ export default function CommandPaletteAndDock() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [closePalette]);
 
-  // Focus input when opened
+  // Focus input when opened (skip on touch screens so the keyboard stays closed)
   useEffect(() => {
     if (!open) return;
+    const isTouch = window.matchMedia("(hover: none)").matches;
+    if (isTouch) return;
     const timer = setTimeout(() => inputRef.current?.focus(), 30);
     return () => clearTimeout(timer);
   }, [open]);
@@ -358,7 +360,8 @@ export default function CommandPaletteAndDock() {
                   onClick={closePalette}
                   className="rounded-md border border-line bg-bg px-2 py-0.5 font-mono text-[10px] text-muted hover:text-text"
                 >
-                  ESC
+                  <span className="hidden sm:inline">ESC</span>
+                  <span className="sm:hidden">Close</span>
                 </button>
               </div>
 
@@ -419,7 +422,8 @@ export default function CommandPaletteAndDock() {
 
               {/* Footer Hint */}
               <div className="flex items-center justify-between border-t border-line/80 bg-bg/70 px-4 py-2 font-mono text-[10px] text-muted">
-                <span>↑↓ Navigate · ↵ Select</span>
+                <span className="hidden sm:inline">↑↓ Navigate · ↵ Select</span>
+                <span className="sm:hidden">Tap an option</span>
                 <span>a2m8r command launcher</span>
               </div>
             </motion.div>
