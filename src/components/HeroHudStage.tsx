@@ -61,13 +61,13 @@ export default function HeroHudStage() {
         />
 
         {/* HUD Header Bar */}
-        <div className="flex items-center justify-between border-b border-line/80 pb-3.5 font-mono text-[11px]">
-          <div className="flex items-center gap-2 text-accent">
-            <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" />
+        <div className="flex items-center justify-between gap-3 border-b border-line/80 pb-3.5 font-mono text-[11px]">
+          <div className="flex min-w-0 items-center gap-2 text-accent">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_10px_var(--color-accent)]" />
             <span>CORE.ENGINE // v2.6</span>
           </div>
-          <span className="rounded-md border border-line bg-bg/80 px-2 py-0.5 text-[10px] text-muted">
-            INTERACTIVE 3D HUD
+          <span className="shrink-0 rounded-md border border-line bg-bg/80 px-2 py-0.5 text-[10px] text-muted">
+            LIVE SYSTEM VIEW
           </span>
         </div>
 
@@ -182,7 +182,7 @@ export default function HeroHudStage() {
             UPTIME <span className="text-emerald-400">99.98%</span>
           </div>
           <div className="absolute right-0 bottom-1 rounded-lg border border-line bg-bg/85 px-2.5 py-1 font-mono text-[10px] text-muted">
-            PROJECTS <span className="text-accent">100+ DEALT</span>
+            PROJECTS <span className="text-accent">100+ DELIVERED</span>
           </div>
         </div>
 
