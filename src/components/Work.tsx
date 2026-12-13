@@ -445,9 +445,9 @@ export default function Work() {
             return (
               <Reveal key={study.id} delay={idx * 0.08}>
                 <article className="glow-border rounded-3xl border border-line/90 bg-surface/65 p-6 backdrop-blur-md md:p-8">
-                  <div className="grid items-center gap-8 lg:grid-cols-12">
+                  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                     {/* Left: Architecture Summary & Impact */}
-                    <div className="space-y-5 lg:col-span-6">
+                    <div className="min-w-0 space-y-5 lg:col-span-6">
                       <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px]">
                         <span className="text-accent">{study.code}</span>
                         <span className="text-line">•</span>
@@ -500,7 +500,7 @@ export default function Work() {
                     </div>
 
                     {/* Right: Interactive 3D Before/After Device Screen */}
-                    <div className="lg:col-span-6">
+                    <div className="min-w-0 lg:col-span-6">
                       <InteractiveDeviceFrame
                         study={study}
                         mode={currentMode}
