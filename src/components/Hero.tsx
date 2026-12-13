@@ -93,13 +93,13 @@ export default function Hero() {
                   <span className="text-line">•</span>
                   <span>100% CLIENT OWNERSHIP</span>
                   <span className="text-line">•</span>
-                  <span className="text-text/90">DEALT OVER 100 PROJECTS</span>
+                  <span className="text-text/90">100+ PROJECTS DELIVERED</span>
                 </div>
               </div>
             </Reveal>
           </div>
 
-          {/* Right Column: Interactive 3D HUD Stage */}
+          {/* Right Column: Live System View */}
           <div className="lg:col-span-5">
             <Reveal delay={0.2}>
               <HeroHudStage />
